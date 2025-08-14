@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Moderno | Rihan Amorim</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* O mesmo CSS do project-dashboard.html */
+        :root {
+            --primary: #00f0ff;
+            --secondary: #00a1ff;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --light: #f0f0f0;
+            --gray: #1a1a25;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Efeito de partículas */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .logo a {
+            all: unset;
+            cursor: pointer;
+            color: inherit;
+            text-decoration: underline;
+            font-weight: inherit;
+            font-size: inherit;
+            background: none;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Project Detail Section */
+        .project-detail {
+            min-height: 100vh;
+            padding: 8rem 10% 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .project-detail-title {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .project-detail-image {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-detail-content {
+            max-width: 800px;
+            text-align: left;
+        }
+
+        .project-detail-content h3 {
+            font-size: 1.8rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .project-detail-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .project-detail-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-detail-content ul li {
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .project-detail-content ul li::before {
+            content: '•';
+            color: var(--primary);
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .project-detail-links {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .project-detail-links .btn {
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 3rem 10%;
+            text-align: center;
+            position: relative;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gray);
+            color: var(--light);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: var(--darker);
+            transform: translateY(-5px);
+        }
+
+        .footer-text {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .project-detail {
+                padding: 6rem 5% 3rem;
+            }
+
+            .project-detail-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .project-detail-title {
+                font-size: 2rem;
+            }
+
+            .project-detail-content h3 {
+                font-size: 1.5rem;
+            }
+
+            .project-detail-content p {
+                font-size: 1rem;
+            }
+
+            .project-detail-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo"><a href="index.html">Rihan Amorim</a></div>
+        <nav>
+            <ul>
+                <li><a href="index.html#about">Sobre</a></li>
+                <li><a href="index.html#projects">Projetos</a></li>
+                <li><a href="index.html#education">Formações</a></li>
+                <li><a href="index.html#contact">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Project Detail Section -->
+    <section class="project-detail">
+        <h1 class="project-detail-title">E-commerce Moderno</h1>
+        <img src="https://placehold.co/800x500" alt="Captura de tela do E-commerce Moderno"
+            class="project-detail-image">
+        <div class="project-detail-content">
+            <p>Este projeto é uma loja virtual completa, desenvolvida com foco na experiência do usuário e na
+                performance. Inclui funcionalidades essenciais como catálogo de produtos, carrinho de compras, processo
+                de checkout seguro e integração com sistemas de pagamento.</p>
+
+            <h3>Funcionalidades Principais:</h3>
+            <ul>
+                <li>Catálogo de produtos dinâmico com filtros e busca.</li>
+                <li>Carrinho de compras persistente e intuitivo.</li>
+                <li>Processo de checkout em múltiplas etapas com validação.</li>
+                <li>Integração com APIs de pagamento (ex: Stripe, PayPal).</li>
+                <li>Painel administrativo para gerenciamento de produtos e pedidos.</li>
+            </ul>
+
+            <h3>Tecnologias Utilizadas:</h3>
+            <ul>
+                <li><strong>Frontend:</strong> React.js, Styled Components, Context API</li>
+                <li><strong>Backend:</strong> Node.js, Express.js, MongoDB</li>
+                <li><strong>Autenticação:</strong> JWT (JSON Web Tokens)</li>
+                <li><strong>Ferramentas:</strong> npm, Postman, Git</li>
+            </ul>
+
+            <p>O objetivo foi criar uma solução de e-commerce robusta e escalável, capaz de suportar um grande volume de
+                produtos e usuários, ao mesmo tempo em que oferece uma interface agradável e fácil de usar.</p>
+        </div>
+        <div class="project-detail-links">
+            <a href="https://github.com/Rihan17/pizzaria-rl" target="_blank" class="btn">Ver no GitHub <i
+                    class="fab fa-github"></i></a>
+            <a href="#" class="btn">Ver Demo <i class="fas fa-external-link-alt"></i></a>
+            <a href="index.html#projects" class="btn">Voltar aos Projetos</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p class="footer-text">Desenvolvido por Rihan Amorim © 2023. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Particles.js configuration (mesma configuração do index.html)
+        particlesJS("particles-js", {
+            "particles": {
+                "number": {
+                    "value": 200,
+                    "density": {
+                        "enable": true,
+                        "value_area": 1000
+                    }
+                },
+                "color": {
+                    "value": "#ffffff"
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#000000"
+                    },
+                    "polygon": {
+                        "nb_sides": 5
+                    }
+                },
+                "opacity": {
+                    "value": 0.7,
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 0.5,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 1.5,
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 1,
+                        "size_min": 0.5,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": false,
+                    "distance": 150,
+                    "color": "#ffffff",
+                    "opacity": 0.4,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 0.5,
+                    "direction": "none",
+                    "random": true,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                    "attract": {
+                        "enable": false,
+                        "rotateX": 600,
+                        "rotateY": 1200
+                    }
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "bubble"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 140,
+                        "line_linked": {
+                            "opacity": 0.5
+                        }
+                    },
+                    "bubble": {
+                        "distance": 100,
+                        "size": 5,
+                        "duration": 2,
+                        "opacity": 2,
+                        "speed": 3
+                    },
+                    "repulse": {
+                        "distance": 200,
+                        "duration": 0.4
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    },
+                    "remove": {
+                        "particles_nb": 2
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+
+        // Smooth scroll for navigation links (ajustado para links externos)
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('index.html#')) {
+                    e.preventDefault();
+                    window.location.href = href;
+                } else if (href.startsWith('#')) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal animations (pode ser removido ou ajustado para esta página)
+        const sr = ScrollReveal({
+            origin: 'bottom',
+            distance: '50px',
+            duration: 1000,
+            delay: 200,
+            reset: true
+        });
+
+        sr.reveal('.project-detail-title, .project-detail-image, .project-detail-content, .project-detail-links', { interval: 100 });
+    </script>
+</body>
+
+</html>
